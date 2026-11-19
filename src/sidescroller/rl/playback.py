@@ -4,8 +4,10 @@ from sidescroller.experiments.config import load_config
 import time
 import torch
 import pygame
+import numpy as np
 from sidescroller.env import ShooterEnv
 from sidescroller.rl.model import DQN
+from sidescroller.rl.policy import load_policy, select_action
 from sidescroller.settings import FPS
 
 
@@ -37,6 +39,7 @@ def visualize_episode(model:DQN=None,
         pygame.mixer.init()
 
     if model is None:
+        torch.manual_seed(config.training.seed)
         obs_size = env.observation_space.shape[0]
         n_actions = env.action_space.n
         model = DQN(obs_size, n_actions)
@@ -48,7 +51,7 @@ def visualize_episode(model:DQN=None,
     # Initialize this episode and setup the 'state' to be a tensor since our
     # DQN model is expecting all inputs to be tensors.
     state, info = env.reset(seed=config.training.seed)
-    state = torch.from_numpy(state).unsqueeze(0).float().to(device)
+    rng = np.random.default_rng(config.training.seed)
     total_reward = 0
     done = False
 
@@ -65,21 +68,23 @@ def visualize_episode(model:DQN=None,
                 done = True
 
         # Display the current frame
+        if done:
+            break
         env.render()
 
         # Choose the next best thing (being careful not to accidentally train).
-        with torch.no_grad():
-            q_vals = model(state)
-            action = q_vals.argmax().item()
+        action, _, _ = select_action(model, state, rng)
 
         # Perform the next action in the environment.
         next_state, reward, terminated, truncated, info = env.step(action)
         done = done or terminated or truncated
         total_reward += reward
-        state = torch.from_numpy(next_state).unsqueeze(0).float().to(device)
+        state = next_state
         clock.tick(FPS)
 
     # Gracefuly close PyGame environment and return.
+    print(f"Outcome: {info.get('outcome') or 'user_aborted'}; "
+          f"causes: {info.get('termination_causes', [])}")
     time.sleep(1)
     env.close()
     return total_reward
@@ -88,8 +93,7 @@ def visualize_episode(model:DQN=None,
 def main(model_path, config=None):
     config = config or load_config()
     device = torch.device(config.training.device)
-    model = DQN(9, 7)
-    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
+    model = load_policy(model_path, device)
     return visualize_episode(model, device, config)
 
 

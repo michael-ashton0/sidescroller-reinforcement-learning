@@ -64,6 +64,8 @@ class ExperimentTests(unittest.TestCase):
             self.assertEqual(len(metrics), 2)
             self.assertEqual([m['seed'] for m in metrics], [7, 8])
             self.assertTrue(all(m['updates'] > 0 and m['loss'] is not None for m in metrics))
+            self.assertTrue(all(m['outcome'] in ('success', 'death', 'truncation') for m in metrics))
+            self.assertTrue(all(m['level_complete'] == (m['outcome'] == 'success') for m in metrics))
             config = json.loads((run / 'config.json').read_text())
             self.assertEqual(config['training']['max_steps'], 20)
             self.assertEqual(config['simulation_constants']['physics']['GRAVITY'], 0.75)

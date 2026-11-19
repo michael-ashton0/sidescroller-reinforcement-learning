@@ -121,6 +121,7 @@ class GameEngine():
         self.player = None
         self.health_bar = None
         self.level_complete = False
+        self.death_causes = []
         self.camera_scroll = 0
         self.bg_scroll = 0
 
@@ -308,9 +309,12 @@ class GameEngine():
         '''
         Determines if the player has died and updates object accordingly.
         '''
-        if (self.player.health <= 0 
-                or self.player.rect.top > SCREEN_HEIGHT
-                or spritecollide(self.player, self.groups['water'], False)):
+        # Capture predicates before death() clears health. Diagnostic only.
+        self.death_causes = [name for name, matched in (
+            ('health_depleted', self.player.health <= 0),
+            ('fell_out_of_world', self.player.rect.top > SCREEN_HEIGHT),
+            ('water', bool(spritecollide(self.player, self.groups['water'], False)))) if matched]
+        if self.death_causes:
             self.player.death()
 
 

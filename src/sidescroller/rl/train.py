@@ -31,7 +31,7 @@ def train_episode(env, online_net, stable_net, epsilon, replay, batch_size=64, s
         else:
             with torch.no_grad():
                 action = online_net(torch.as_tensor(state, device=device)[None]).argmax().item()
-        next_state, reward, terminated, truncated, _ = env.step(action)
+        next_state, reward, terminated, truncated, info = env.step(action)
         # Time limits end interaction but still bootstrap from the final observation.
         replay.push((state, action, reward, next_state, terminated))
         total_reward += reward
@@ -43,6 +43,8 @@ def train_episode(env, online_net, stable_net, epsilon, replay, batch_size=64, s
             losses.append(loss)
         if terminated or truncated:
             return dict(reward=total_reward, steps=env.step_count,
+                        outcome=info['outcome'], level_complete=info['level_complete'],
+                        alive=info['alive'], termination_causes=info['termination_causes'],
                         terminated=terminated, truncated=truncated, updates=len(losses),
                         loss=float(np.mean(losses)) if losses else None)
 

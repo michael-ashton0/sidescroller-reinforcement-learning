@@ -15,7 +15,7 @@ and rewards, and implementing the DQN training and playback workflow. The
 repository now also includes packaging, experiment configuration, run tracking,
 and regression tests.
 
-The [MIT license](LICENSE) credits him, Prof Tallman; that notice is retained.
+The [MIT license](LICENSE) credits him, Prof Tallman; I kept that.
 
 ## Setup
 
@@ -51,6 +51,35 @@ sidescroller-train --config configs/baseline.toml --episodes 2 --max-steps 100 -
 sidescroller-play runs/<run-id>/checkpoints/final.pt --config configs/baseline.toml
 sidescroller-game
 ```
+
+## Evaluation and diagnostics
+
+Headless and consistent policy comparison can be done with the following:
+
+```sh
+sidescroller-evaluate --config configs/baseline.toml \
+  --policy random --policy untrained \
+  --checkpoint checkpoints/dqn_1000.pt \
+  --checkpoint runs/<500-episode-run>/checkpoints/final.pt \
+  --seed 1000 --episodes 20 --max-steps 1000 --trajectories \
+  --output runs/eval-greedy
+```
+
+Repeat with a new output directory and `--selection epsilon-greedy --epsilon 0.1`
+to measure performance with exploration. Explicit `--seeds 1000 1007 1011`
+can replace the consecutive seed range. Output directories must be new.
+`python -m sidescroller.rl.evaluate` is the equivalent module command.
+
+Outputs include suite provenance, per-episode JSON/CSV, aggregate JSON/CSV,
+a readable comparison, and optional step trajectories. Success uses the game's
+actual `level_complete` state.
+
+See [methodology and output definitions](docs/evaluation.md) and the
+[checkpoint findings](docs/phase2a-findings.md), including reproduced greedy
+water deaths and exploratory completions. The architecture, observation values,
+rewards, and physics are unchanged.
+
+## Training details
 
 Equivalent module commands are:
 - `python -m sidescroller.rl.train`
@@ -113,5 +142,7 @@ The fixture is a regression oracle; do not regenerate it to accommodate changes.
 Tests also cover Gymnasium API validity, configurable limits, resource lifecycle,
 reward components, replay, a hand-computed Bellman target, real parameter updates,
 configuration rejection, run metadata, weights reload, and dummy-driver playback.
-CI installs the package, runs unittest, and runs two 100-step training episodes.
+CI installs the package, runs unittest, runs two 100-step training episodes, and
+evaluates random, untrained, and the resulting saved policy on identical seeds.
+Evaluation artifacts are uploaded for inspection.
 Failures or nonfinite losses fail the job. No extended training is part of this phase.

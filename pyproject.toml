@@ -14,6 +14,7 @@ dependencies = ["numpy==2.2.1", "pygame==2.6.1", "gymnasium==1.1.1", "torch==2.5
 [project.scripts]
 sidescroller-train = "sidescroller.rl.train:main"
 sidescroller-play = "sidescroller.rl.playback:cli"
+sidescroller-evaluate = "sidescroller.rl.evaluate:main"
 sidescroller-game = "sidescroller.game.shooter:main"
 
 [tool.setuptools.packages.find]

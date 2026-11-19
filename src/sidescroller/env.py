@@ -138,6 +138,11 @@ class ShooterEnv(gym.Env):
         truncated = (self.max_episode_steps is not None
                      and self.step_count >= self.max_episode_steps and not terminated)
         self._ended = terminated or truncated
+        debug_info.update(episode_outcome(self.game.level_complete,
+                                         self.game.player.alive, truncated))
+        debug_info['termination_causes'] = (
+            (['level_complete'] if self.game.level_complete else [])
+            + self.game.death_causes + (['time_limit'] if truncated else []))
 
         return observation, reward, terminated, truncated, debug_info
 
@@ -271,3 +276,13 @@ class ShooterEnv(gym.Env):
         elif action == 5: ctrl.shoot = True
         elif action == 6: ctrl.throw = True
         return ctrl
+
+
+def episode_outcome(level_complete, alive, truncated):
+    """Success follows the actual exit state, including simultaneous exit/death.
+
+    Raw flags preserve that rare overlap; outcome is a mutually exclusive label.
+    """
+    return dict(level_complete=bool(level_complete), alive=bool(alive),
+                outcome=('success' if level_complete else 'death' if not alive
+                         else 'truncation' if truncated else None))

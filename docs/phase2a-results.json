@@ -1,0 +1,5171 @@
+{
+  "suites": [
+    {
+      "name": "phase2a-greedy-final",
+      "suite": {
+        "schema_version": 1,
+        "git": {
+          "commit": "30ffb76e891ba6c3c6a045c8a3fa999cb13e709a",
+          "dirty": true
+        },
+        "python": "3.12.8",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "dependencies": {
+          "numpy": "2.2.1",
+          "pygame": "2.6.1",
+          "gymnasium": "1.1.1",
+          "torch": "2.5.1"
+        },
+        "config": {
+          "training": {
+            "episodes": 2,
+            "max_steps": 1000,
+            "batch_size": 64,
+            "seed": 0,
+            "device": "cpu",
+            "learning_rate": 0.0001,
+            "gamma": 0.99,
+            "epsilon_start": 1.0,
+            "epsilon_min": 0.05,
+            "epsilon_decay": 0.995,
+            "target_update_episodes": 10,
+            "replay_capacity": 100000,
+            "torch_threads": 1
+          },
+          "reward": {
+            "progress": 0.1,
+            "shoot": -10000.0,
+            "throw": -10000.0,
+            "death": -100000.0,
+            "completion": 100000.0
+          },
+          "simulation": {
+            "level": 1,
+            "timing": "frame",
+            "fps": 60,
+            "screen_width": 1200,
+            "screen_height": 720
+          },
+          "simulation_constants": {
+            "physics": {
+              "GRAVITY": 0.75,
+              "SOLDIER_JUMP_STRENGTH": -13,
+              "MAX_HEALTH": 100,
+              "MAX_AMMO": 50,
+              "MAX_GRENADES": 10,
+              "BULLET_FULL_DAMAGE": 25,
+              "BULLET_VELOCITY_X": 15,
+              "GRENADE_FULL_DAMAGE": 100,
+              "GRENADE_INNER_RADIUS": 50,
+              "GRENADE_OUTER_RADIUS": 200,
+              "GRENADE_VELOCITY_X": 7,
+              "GRENADE_VELOCITY_Y": -11,
+              "SOLDIER_SCALE": 1.65,
+              "GRENADE_FUSE_TIME": 1500,
+              "PLAYER_SHOOT_DELAY": 200,
+              "PLAYER_THROW_DELAY": 1500,
+              "SOLDIER_SHOOT_DELAY": 500,
+              "SOLDIER_THROW_DELAY": 2000,
+              "ANIMATION_DELAY": 100,
+              "GRENADE_COOLDOWN": 90,
+              "PLAYER_SHOOT_COOLDOWN": 12,
+              "PLAYER_THROW_COOLDOWN": 90,
+              "SOLDIER_SHOOT_COOLDOWN": 30,
+              "SOLDIER_THROW_COOLDOWN": 120,
+              "ANIMATION_COOLDOWN": 6
+            },
+            "tiles": {
+              "ROWS": 16,
+              "COLS": 150,
+              "TILE_SIZE": 45,
+              "TILE_TYPE_COUNT": 21,
+              "EMPTY_TILE": -1,
+              "DIRT_TILE_FIRST": 0,
+              "DIRT_TILE_LAST": 8,
+              "WATER_TILE_FIRST": 9,
+              "WATER_TILE_LAST": 10,
+              "DECORATION_TILE_FIRST": 11,
+              "DECORATION_TILE_LAST": 14,
+              "PLAYER_TILE_ID": 15,
+              "ENEMY_TILE_ID": 16,
+              "AMMO_TILE_ID": 17,
+              "GRENADE_TILE_ID": 18,
+              "HEALTH_TILE_ID": 19,
+              "LEVEL_EXIT_TILE_ID": 20
+            }
+          }
+        },
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019
+        ],
+        "max_steps": 1000,
+        "selection": "greedy",
+        "effective_epsilon": 0.0,
+        "model_seed": 0,
+        "device": "cpu",
+        "policies": [
+          {
+            "id": "random",
+            "kind": "random"
+          },
+          {
+            "id": "untrained",
+            "kind": "untrained"
+          },
+          {
+            "id": "checkpoint-1:dqn_1000.pt",
+            "kind": "checkpoint",
+            "path": "checkpoints/dqn_1000.pt",
+            "sha256": "d906de0b516f8bb5a48df41bfb5e0882b77fa8fdf2cf85be6a99741d50ea670b"
+          },
+          {
+            "id": "checkpoint-2:final.pt",
+            "kind": "checkpoint",
+            "path": "runs/20261108T020727-70a46373/checkpoints/final.pt",
+            "sha256": "fb0902cb224843d006f9f420fc1302c54f34352462e369e869b5a44b92ebce10"
+          }
+        ],
+        "action_names": [
+          "left",
+          "right",
+          "jump",
+          "jump_left",
+          "jump_right",
+          "shoot",
+          "throw"
+        ],
+        "observation_names": [
+          "exit_dx",
+          "exit_dy",
+          "start_dx",
+          "start_dy",
+          "alive",
+          "finished",
+          "front_right_water",
+          "front_bottom_water",
+          "moving"
+        ],
+        "source_sha256": {
+          "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "assets.py": "352222cf655cf23287b138a1ba1fe816316da38d164513ba5f51695b09a101f5",
+          "env.py": "68f21878f08db40cc2016256603f3f14ad099b8f6de9fca8e0fb91c5393e4844",
+          "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/config.py": "ac8c361995bbe757e036ed0d2a2a8fa83c19de4315f91aaa90f4f4a5619b09e7",
+          "experiments/runs.py": "f2a230eeb6f4aaf3c311c1885be1ca7f42daf3d21f6728771066d4de8b41ad5f",
+          "game/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "game/controller.py": "23f3ffd47074674372fab419260ca15f3106e44bf06e06f039d8643813d57f5c",
+          "game/engine.py": "960cd7a5c8a0c6e1343bfd83efeb7c12b1c81e3f4135103075deaed63db9f959",
+          "game/shooter.py": "5df070c9aeafe095ede97a241eb0ae9b587f4bb56df64a9835e224eb20018a05",
+          "game/soldier.py": "29f820acbac1d2b8c07e64478b42ed10585e72d519b94bc1cbb0b88510d19728",
+          "game/weapons.py": "f76db5c5dd48b5ea4de7d078bdebb1910f32bd16c93f36ebf271f1525c7bf559",
+          "game/widgets.py": "432d82939d1424af734e4df3e63caf5b160f6c78f21337d982b33c4417fe0e49",
+          "rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rl/evaluate.py": "c14612b0f6a17dc2a0c20974433cce9de7fa3deb789a568d3140058d255165aa",
+          "rl/model.py": "1cb03d8f978f6bf62d39387167ffe3a6b317c7f047ce1704476d62b791558936",
+          "rl/playback.py": "de90c010660129cd28fcf3c9236db5ce4334c9d301a701791621d078fbbb2694",
+          "rl/policy.py": "5e873ce85b6cd1dfe4dc15d466bf72f15d55581e996086e26d0747551980629e",
+          "rl/train.py": "91ec6fec0a9b7eb81ff3dccd7256d4959a49f66e6e8c59ca574eef0c1b311bf6",
+          "settings.py": "9202290f2e86893dd7baf9da52e8edba01c0a2b34996da6e1a0af6f82d6c9cff"
+        },
+        "level_sha256": {
+          "level1_data.csv": "ee483bbdf70fab335381a6aa5e2cd59a152fc596c300ec57924f6a551fb5b792",
+          "level2_data.csv": "cc71abbe36ce88464161259fc92367def9c29cd6b3d36e4551e63e55df81e787",
+          "level3_data.csv": "b259d4d24305b58853909b99fc58daea59155932d61c83953ba34903042aaf27",
+          "level4_data.csv": "21110ebef50a6e7a17842d93fe6a02f3a72323abd0fd84c75b41c013ec63b02c",
+          "level5_data.csv": "a327ddabe1e08f4d871b2473d4f085dfdecc45cc31359ec41e593d8a20f66967",
+          "level6_data.csv": "4717c94fcf066589432233b1bd1e5b30767e9eab967c56463323050a153bd388"
+        }
+      },
+      "episodes": [
+        {
+          "policy": "random",
+          "seed": 1000,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 567,
+          "episode_return": -1620000.8000000003,
+          "final_progress_px": -8,
+          "max_progress_px": 15,
+          "max_progress_fraction": 0.021520803443328552,
+          "final_exit_dx": 705.0,
+          "action_counts": [
+            78,
+            85,
+            79,
+            81,
+            92,
+            80,
+            72
+          ],
+          "exploratory_actions": 567
+        },
+        {
+          "policy": "random",
+          "seed": 1001,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 583,
+          "episode_return": -1679995.2999999998,
+          "final_progress_px": 47,
+          "max_progress_px": 47,
+          "max_progress_fraction": 0.06743185078909612,
+          "final_exit_dx": 650.0,
+          "action_counts": [
+            87,
+            75,
+            101,
+            79,
+            83,
+            74,
+            84
+          ],
+          "exploratory_actions": 583
+        },
+        {
+          "policy": "random",
+          "seed": 1002,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2769998.2999999975,
+          "final_progress_px": 17,
+          "max_progress_px": 45,
+          "max_progress_fraction": 0.06456241032998565,
+          "final_exit_dx": 680.0,
+          "action_counts": [
+            134,
+            154,
+            157,
+            125,
+            153,
+            141,
+            136
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1003,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2849998.1999999993,
+          "final_progress_px": 18,
+          "max_progress_px": 45,
+          "max_progress_fraction": 0.06456241032998565,
+          "final_exit_dx": 679.0,
+          "action_counts": [
+            138,
+            150,
+            154,
+            120,
+            153,
+            153,
+            132
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1004,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2960001.9,
+          "final_progress_px": -19,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 716.0,
+          "action_counts": [
+            149,
+            127,
+            153,
+            145,
+            130,
+            148,
+            148
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 576,
+          "episode_return": -1770001.6999999995,
+          "final_progress_px": -22,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 719.0,
+          "action_counts": [
+            78,
+            84,
+            89,
+            87,
+            71,
+            72,
+            95
+          ],
+          "exploratory_actions": 576
+        },
+        {
+          "policy": "random",
+          "seed": 1006,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2560001.799999998,
+          "final_progress_px": -18,
+          "max_progress_px": 18,
+          "max_progress_fraction": 0.02582496413199426,
+          "final_exit_dx": 715.0,
+          "action_counts": [
+            147,
+            151,
+            149,
+            157,
+            140,
+            114,
+            142
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1007,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2839998.5,
+          "final_progress_px": 15,
+          "max_progress_px": 37,
+          "max_progress_fraction": 0.05308464849354376,
+          "final_exit_dx": 682.0,
+          "action_counts": [
+            156,
+            127,
+            136,
+            135,
+            162,
+            148,
+            136
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1008,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2979995.699999999,
+          "final_progress_px": 43,
+          "max_progress_px": 52,
+          "max_progress_fraction": 0.0746054519368723,
+          "final_exit_dx": 654.0,
+          "action_counts": [
+            151,
+            163,
+            152,
+            114,
+            122,
+            159,
+            139
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 463,
+          "episode_return": -1480002.5000000002,
+          "final_progress_px": -25,
+          "max_progress_px": 12,
+          "max_progress_fraction": 0.01721664275466284,
+          "final_exit_dx": 722.0,
+          "action_counts": [
+            80,
+            55,
+            63,
+            54,
+            73,
+            73,
+            65
+          ],
+          "exploratory_actions": 463
+        },
+        {
+          "policy": "random",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 498,
+          "episode_return": -1500001.4,
+          "final_progress_px": -15,
+          "max_progress_px": 1,
+          "max_progress_fraction": 0.0014347202295552368,
+          "final_exit_dx": 712.0,
+          "action_counts": [
+            80,
+            58,
+            60,
+            80,
+            80,
+            75,
+            65
+          ],
+          "exploratory_actions": 498
+        },
+        {
+          "policy": "random",
+          "seed": 1011,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2779998.4999999986,
+          "final_progress_px": 15,
+          "max_progress_px": 27,
+          "max_progress_fraction": 0.03873744619799139,
+          "final_exit_dx": 682.0,
+          "action_counts": [
+            123,
+            139,
+            144,
+            161,
+            155,
+            134,
+            144
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 472,
+          "episode_return": -1459996.4999999993,
+          "final_progress_px": 35,
+          "max_progress_px": 38,
+          "max_progress_fraction": 0.054519368723098996,
+          "final_exit_dx": 662.0,
+          "action_counts": [
+            68,
+            75,
+            60,
+            62,
+            71,
+            67,
+            69
+          ],
+          "exploratory_actions": 472
+        },
+        {
+          "policy": "random",
+          "seed": 1013,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 582,
+          "episode_return": -1760000.5000000002,
+          "final_progress_px": -5,
+          "max_progress_px": 13,
+          "max_progress_fraction": 0.018651362984218076,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            84,
+            95,
+            61,
+            92,
+            83,
+            88,
+            79
+          ],
+          "exploratory_actions": 582
+        },
+        {
+          "policy": "random",
+          "seed": 1014,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2870000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 27,
+          "max_progress_fraction": 0.03873744619799139,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            149,
+            153,
+            141,
+            137,
+            133,
+            141,
+            146
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 556,
+          "episode_return": -1589997.7999999996,
+          "final_progress_px": 22,
+          "max_progress_px": 29,
+          "max_progress_fraction": 0.04160688665710186,
+          "final_exit_dx": 675.0,
+          "action_counts": [
+            82,
+            91,
+            79,
+            81,
+            73,
+            80,
+            70
+          ],
+          "exploratory_actions": 556
+        },
+        {
+          "policy": "random",
+          "seed": 1016,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2789999.900000001,
+          "final_progress_px": 1,
+          "max_progress_px": 33,
+          "max_progress_fraction": 0.047345767575322814,
+          "final_exit_dx": 696.0,
+          "action_counts": [
+            125,
+            167,
+            136,
+            155,
+            138,
+            144,
+            135
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1017,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 467,
+          "episode_return": -1589995.6999999997,
+          "final_progress_px": 43,
+          "max_progress_px": 55,
+          "max_progress_fraction": 0.07890961262553801,
+          "final_exit_dx": 654.0,
+          "action_counts": [
+            63,
+            61,
+            67,
+            65,
+            62,
+            73,
+            76
+          ],
+          "exploratory_actions": 467
+        },
+        {
+          "policy": "random",
+          "seed": 1018,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 380,
+          "episode_return": -1120000.5999999999,
+          "final_progress_px": -5,
+          "max_progress_px": 6,
+          "max_progress_fraction": 0.00860832137733142,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            59,
+            46,
+            50,
+            58,
+            65,
+            46,
+            56
+          ],
+          "exploratory_actions": 380
+        },
+        {
+          "policy": "random",
+          "seed": 1019,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2549998.2000000007,
+          "final_progress_px": 18,
+          "max_progress_px": 52,
+          "max_progress_fraction": 0.0746054519368723,
+          "final_exit_dx": 679.0,
+          "action_counts": [
+            153,
+            155,
+            138,
+            142,
+            157,
+            133,
+            122
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "untrained",
+          "seed": 1000,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1001,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1002,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1003,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1004,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1005,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1006,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1007,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1008,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1009,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1010,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1011,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1012,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1013,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1014,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1015,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1016,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1017,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1018,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "untrained",
+          "seed": 1019,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": 0.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            0,
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1000,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1001,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1002,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1003,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1004,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1006,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1007,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1008,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1011,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1013,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1014,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1016,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1017,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1018,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1019,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1000,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1001,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1002,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1003,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1004,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1006,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1007,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1008,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1011,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1013,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1014,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1016,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1017,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1018,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1019,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 75,
+          "episode_return": -99966.3,
+          "final_progress_px": 342,
+          "max_progress_px": 342,
+          "max_progress_fraction": 0.49067431850789095,
+          "final_exit_dx": 355.0,
+          "action_counts": [
+            0,
+            71,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "exploratory_actions": 0
+        }
+      ],
+      "summaries": [
+        {
+          "policy": "random",
+          "episodes": 20,
+          "successes": 0,
+          "deaths": 10,
+          "truncations": 10,
+          "success_rate": 0.0,
+          "termination_causes": {
+            "health_depleted": 10,
+            "time_limit": 10
+          },
+          "action_counts": [
+            2184,
+            2211,
+            2169,
+            2130,
+            2196,
+            2143,
+            2111
+          ],
+          "action_distribution": [
+            0.14421553090332806,
+            0.14599841521394613,
+            0.14322503961965136,
+            0.14064976228209192,
+            0.1450079239302694,
+            0.1415081880612784,
+            0.13939513998943476
+          ],
+          "mean_steps": 757.2,
+          "mean_episode_return": -2175999.215,
+          "mean_final_progress_px": 7.6,
+          "mean_max_progress_px": 27.6,
+          "mean_max_progress_fraction": 0.03959827833572453,
+          "std_return": 639096.0956107134
+        },
+        {
+          "policy": "untrained",
+          "episodes": 20,
+          "successes": 0,
+          "deaths": 0,
+          "truncations": 20,
+          "success_rate": 0.0,
+          "termination_causes": {
+            "time_limit": 20
+          },
+          "action_counts": [
+            0,
+            0,
+            20000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action_distribution": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_steps": 1000.0,
+          "mean_episode_return": 0.0,
+          "mean_final_progress_px": 0.0,
+          "mean_max_progress_px": 0.0,
+          "mean_max_progress_fraction": 0.0,
+          "std_return": 0.0
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "episodes": 20,
+          "successes": 0,
+          "deaths": 20,
+          "truncations": 0,
+          "success_rate": 0.0,
+          "termination_causes": {
+            "water": 20
+          },
+          "action_counts": [
+            0,
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action_distribution": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_steps": 75.0,
+          "mean_episode_return": -99965.89999999998,
+          "mean_final_progress_px": 346.0,
+          "mean_max_progress_px": 346.0,
+          "mean_max_progress_fraction": 0.4964131994261119,
+          "std_return": 1.4551915228366852e-11
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "episodes": 20,
+          "successes": 0,
+          "deaths": 20,
+          "truncations": 0,
+          "success_rate": 0.0,
+          "termination_causes": {
+            "water": 20
+          },
+          "action_counts": [
+            0,
+            1420,
+            0,
+            80,
+            0,
+            0,
+            0
+          ],
+          "action_distribution": [
+            0.0,
+            0.9466666666666667,
+            0.0,
+            0.05333333333333334,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_steps": 75.0,
+          "mean_episode_return": -99966.30000000002,
+          "mean_final_progress_px": 342.0,
+          "mean_max_progress_px": 342.0,
+          "mean_max_progress_fraction": 0.4906743185078909,
+          "std_return": 1.4551915228366852e-11
+        }
+      ]
+    },
+    {
+      "name": "phase2a-epsilon01-final",
+      "suite": {
+        "schema_version": 1,
+        "git": {
+          "commit": "30ffb76e891ba6c3c6a045c8a3fa999cb13e709a",
+          "dirty": true
+        },
+        "python": "3.12.8",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "dependencies": {
+          "numpy": "2.2.1",
+          "pygame": "2.6.1",
+          "gymnasium": "1.1.1",
+          "torch": "2.5.1"
+        },
+        "config": {
+          "training": {
+            "episodes": 2,
+            "max_steps": 1000,
+            "batch_size": 64,
+            "seed": 0,
+            "device": "cpu",
+            "learning_rate": 0.0001,
+            "gamma": 0.99,
+            "epsilon_start": 1.0,
+            "epsilon_min": 0.05,
+            "epsilon_decay": 0.995,
+            "target_update_episodes": 10,
+            "replay_capacity": 100000,
+            "torch_threads": 1
+          },
+          "reward": {
+            "progress": 0.1,
+            "shoot": -10000.0,
+            "throw": -10000.0,
+            "death": -100000.0,
+            "completion": 100000.0
+          },
+          "simulation": {
+            "level": 1,
+            "timing": "frame",
+            "fps": 60,
+            "screen_width": 1200,
+            "screen_height": 720
+          },
+          "simulation_constants": {
+            "physics": {
+              "GRAVITY": 0.75,
+              "SOLDIER_JUMP_STRENGTH": -13,
+              "MAX_HEALTH": 100,
+              "MAX_AMMO": 50,
+              "MAX_GRENADES": 10,
+              "BULLET_FULL_DAMAGE": 25,
+              "BULLET_VELOCITY_X": 15,
+              "GRENADE_FULL_DAMAGE": 100,
+              "GRENADE_INNER_RADIUS": 50,
+              "GRENADE_OUTER_RADIUS": 200,
+              "GRENADE_VELOCITY_X": 7,
+              "GRENADE_VELOCITY_Y": -11,
+              "SOLDIER_SCALE": 1.65,
+              "GRENADE_FUSE_TIME": 1500,
+              "PLAYER_SHOOT_DELAY": 200,
+              "PLAYER_THROW_DELAY": 1500,
+              "SOLDIER_SHOOT_DELAY": 500,
+              "SOLDIER_THROW_DELAY": 2000,
+              "ANIMATION_DELAY": 100,
+              "GRENADE_COOLDOWN": 90,
+              "PLAYER_SHOOT_COOLDOWN": 12,
+              "PLAYER_THROW_COOLDOWN": 90,
+              "SOLDIER_SHOOT_COOLDOWN": 30,
+              "SOLDIER_THROW_COOLDOWN": 120,
+              "ANIMATION_COOLDOWN": 6
+            },
+            "tiles": {
+              "ROWS": 16,
+              "COLS": 150,
+              "TILE_SIZE": 45,
+              "TILE_TYPE_COUNT": 21,
+              "EMPTY_TILE": -1,
+              "DIRT_TILE_FIRST": 0,
+              "DIRT_TILE_LAST": 8,
+              "WATER_TILE_FIRST": 9,
+              "WATER_TILE_LAST": 10,
+              "DECORATION_TILE_FIRST": 11,
+              "DECORATION_TILE_LAST": 14,
+              "PLAYER_TILE_ID": 15,
+              "ENEMY_TILE_ID": 16,
+              "AMMO_TILE_ID": 17,
+              "GRENADE_TILE_ID": 18,
+              "HEALTH_TILE_ID": 19,
+              "LEVEL_EXIT_TILE_ID": 20
+            }
+          }
+        },
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019
+        ],
+        "max_steps": 1000,
+        "selection": "epsilon-greedy",
+        "effective_epsilon": 0.1,
+        "model_seed": 0,
+        "device": "cpu",
+        "policies": [
+          {
+            "id": "random",
+            "kind": "random"
+          },
+          {
+            "id": "untrained",
+            "kind": "untrained"
+          },
+          {
+            "id": "checkpoint-1:dqn_1000.pt",
+            "kind": "checkpoint",
+            "path": "checkpoints/dqn_1000.pt",
+            "sha256": "d906de0b516f8bb5a48df41bfb5e0882b77fa8fdf2cf85be6a99741d50ea670b"
+          },
+          {
+            "id": "checkpoint-2:final.pt",
+            "kind": "checkpoint",
+            "path": "runs/20261108T020727-70a46373/checkpoints/final.pt",
+            "sha256": "fb0902cb224843d006f9f420fc1302c54f34352462e369e869b5a44b92ebce10"
+          }
+        ],
+        "action_names": [
+          "left",
+          "right",
+          "jump",
+          "jump_left",
+          "jump_right",
+          "shoot",
+          "throw"
+        ],
+        "observation_names": [
+          "exit_dx",
+          "exit_dy",
+          "start_dx",
+          "start_dy",
+          "alive",
+          "finished",
+          "front_right_water",
+          "front_bottom_water",
+          "moving"
+        ],
+        "source_sha256": {
+          "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "assets.py": "352222cf655cf23287b138a1ba1fe816316da38d164513ba5f51695b09a101f5",
+          "env.py": "68f21878f08db40cc2016256603f3f14ad099b8f6de9fca8e0fb91c5393e4844",
+          "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/config.py": "ac8c361995bbe757e036ed0d2a2a8fa83c19de4315f91aaa90f4f4a5619b09e7",
+          "experiments/runs.py": "f2a230eeb6f4aaf3c311c1885be1ca7f42daf3d21f6728771066d4de8b41ad5f",
+          "game/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "game/controller.py": "23f3ffd47074674372fab419260ca15f3106e44bf06e06f039d8643813d57f5c",
+          "game/engine.py": "960cd7a5c8a0c6e1343bfd83efeb7c12b1c81e3f4135103075deaed63db9f959",
+          "game/shooter.py": "5df070c9aeafe095ede97a241eb0ae9b587f4bb56df64a9835e224eb20018a05",
+          "game/soldier.py": "29f820acbac1d2b8c07e64478b42ed10585e72d519b94bc1cbb0b88510d19728",
+          "game/weapons.py": "f76db5c5dd48b5ea4de7d078bdebb1910f32bd16c93f36ebf271f1525c7bf559",
+          "game/widgets.py": "432d82939d1424af734e4df3e63caf5b160f6c78f21337d982b33c4417fe0e49",
+          "rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rl/evaluate.py": "c14612b0f6a17dc2a0c20974433cce9de7fa3deb789a568d3140058d255165aa",
+          "rl/model.py": "1cb03d8f978f6bf62d39387167ffe3a6b317c7f047ce1704476d62b791558936",
+          "rl/playback.py": "de90c010660129cd28fcf3c9236db5ce4334c9d301a701791621d078fbbb2694",
+          "rl/policy.py": "5e873ce85b6cd1dfe4dc15d466bf72f15d55581e996086e26d0747551980629e",
+          "rl/train.py": "91ec6fec0a9b7eb81ff3dccd7256d4959a49f66e6e8c59ca574eef0c1b311bf6",
+          "settings.py": "9202290f2e86893dd7baf9da52e8edba01c0a2b34996da6e1a0af6f82d6c9cff"
+        },
+        "level_sha256": {
+          "level1_data.csv": "ee483bbdf70fab335381a6aa5e2cd59a152fc596c300ec57924f6a551fb5b792",
+          "level2_data.csv": "cc71abbe36ce88464161259fc92367def9c29cd6b3d36e4551e63e55df81e787",
+          "level3_data.csv": "b259d4d24305b58853909b99fc58daea59155932d61c83953ba34903042aaf27",
+          "level4_data.csv": "21110ebef50a6e7a17842d93fe6a02f3a72323abd0fd84c75b41c013ec63b02c",
+          "level5_data.csv": "a327ddabe1e08f4d871b2473d4f085dfdecc45cc31359ec41e593d8a20f66967",
+          "level6_data.csv": "4717c94fcf066589432233b1bd1e5b30767e9eab967c56463323050a153bd388"
+        }
+      },
+      "episodes": [
+        {
+          "policy": "random",
+          "seed": 1000,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 567,
+          "episode_return": -1620000.8000000003,
+          "final_progress_px": -8,
+          "max_progress_px": 15,
+          "max_progress_fraction": 0.021520803443328552,
+          "final_exit_dx": 705.0,
+          "action_counts": [
+            78,
+            85,
+            79,
+            81,
+            92,
+            80,
+            72
+          ],
+          "exploratory_actions": 567
+        },
+        {
+          "policy": "random",
+          "seed": 1001,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 583,
+          "episode_return": -1679995.2999999998,
+          "final_progress_px": 47,
+          "max_progress_px": 47,
+          "max_progress_fraction": 0.06743185078909612,
+          "final_exit_dx": 650.0,
+          "action_counts": [
+            87,
+            75,
+            101,
+            79,
+            83,
+            74,
+            84
+          ],
+          "exploratory_actions": 583
+        },
+        {
+          "policy": "random",
+          "seed": 1002,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2769998.2999999975,
+          "final_progress_px": 17,
+          "max_progress_px": 45,
+          "max_progress_fraction": 0.06456241032998565,
+          "final_exit_dx": 680.0,
+          "action_counts": [
+            134,
+            154,
+            157,
+            125,
+            153,
+            141,
+            136
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1003,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2849998.1999999993,
+          "final_progress_px": 18,
+          "max_progress_px": 45,
+          "max_progress_fraction": 0.06456241032998565,
+          "final_exit_dx": 679.0,
+          "action_counts": [
+            138,
+            150,
+            154,
+            120,
+            153,
+            153,
+            132
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1004,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2960001.9,
+          "final_progress_px": -19,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 716.0,
+          "action_counts": [
+            149,
+            127,
+            153,
+            145,
+            130,
+            148,
+            148
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 576,
+          "episode_return": -1770001.6999999995,
+          "final_progress_px": -22,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 719.0,
+          "action_counts": [
+            78,
+            84,
+            89,
+            87,
+            71,
+            72,
+            95
+          ],
+          "exploratory_actions": 576
+        },
+        {
+          "policy": "random",
+          "seed": 1006,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2560001.799999998,
+          "final_progress_px": -18,
+          "max_progress_px": 18,
+          "max_progress_fraction": 0.02582496413199426,
+          "final_exit_dx": 715.0,
+          "action_counts": [
+            147,
+            151,
+            149,
+            157,
+            140,
+            114,
+            142
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1007,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2839998.5,
+          "final_progress_px": 15,
+          "max_progress_px": 37,
+          "max_progress_fraction": 0.05308464849354376,
+          "final_exit_dx": 682.0,
+          "action_counts": [
+            156,
+            127,
+            136,
+            135,
+            162,
+            148,
+            136
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1008,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2979995.699999999,
+          "final_progress_px": 43,
+          "max_progress_px": 52,
+          "max_progress_fraction": 0.0746054519368723,
+          "final_exit_dx": 654.0,
+          "action_counts": [
+            151,
+            163,
+            152,
+            114,
+            122,
+            159,
+            139
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 463,
+          "episode_return": -1480002.5000000002,
+          "final_progress_px": -25,
+          "max_progress_px": 12,
+          "max_progress_fraction": 0.01721664275466284,
+          "final_exit_dx": 722.0,
+          "action_counts": [
+            80,
+            55,
+            63,
+            54,
+            73,
+            73,
+            65
+          ],
+          "exploratory_actions": 463
+        },
+        {
+          "policy": "random",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 498,
+          "episode_return": -1500001.4,
+          "final_progress_px": -15,
+          "max_progress_px": 1,
+          "max_progress_fraction": 0.0014347202295552368,
+          "final_exit_dx": 712.0,
+          "action_counts": [
+            80,
+            58,
+            60,
+            80,
+            80,
+            75,
+            65
+          ],
+          "exploratory_actions": 498
+        },
+        {
+          "policy": "random",
+          "seed": 1011,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2779998.4999999986,
+          "final_progress_px": 15,
+          "max_progress_px": 27,
+          "max_progress_fraction": 0.03873744619799139,
+          "final_exit_dx": 682.0,
+          "action_counts": [
+            123,
+            139,
+            144,
+            161,
+            155,
+            134,
+            144
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 472,
+          "episode_return": -1459996.4999999993,
+          "final_progress_px": 35,
+          "max_progress_px": 38,
+          "max_progress_fraction": 0.054519368723098996,
+          "final_exit_dx": 662.0,
+          "action_counts": [
+            68,
+            75,
+            60,
+            62,
+            71,
+            67,
+            69
+          ],
+          "exploratory_actions": 472
+        },
+        {
+          "policy": "random",
+          "seed": 1013,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 582,
+          "episode_return": -1760000.5000000002,
+          "final_progress_px": -5,
+          "max_progress_px": 13,
+          "max_progress_fraction": 0.018651362984218076,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            84,
+            95,
+            61,
+            92,
+            83,
+            88,
+            79
+          ],
+          "exploratory_actions": 582
+        },
+        {
+          "policy": "random",
+          "seed": 1014,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2870000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 27,
+          "max_progress_fraction": 0.03873744619799139,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            149,
+            153,
+            141,
+            137,
+            133,
+            141,
+            146
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 556,
+          "episode_return": -1589997.7999999996,
+          "final_progress_px": 22,
+          "max_progress_px": 29,
+          "max_progress_fraction": 0.04160688665710186,
+          "final_exit_dx": 675.0,
+          "action_counts": [
+            82,
+            91,
+            79,
+            81,
+            73,
+            80,
+            70
+          ],
+          "exploratory_actions": 556
+        },
+        {
+          "policy": "random",
+          "seed": 1016,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2789999.900000001,
+          "final_progress_px": 1,
+          "max_progress_px": 33,
+          "max_progress_fraction": 0.047345767575322814,
+          "final_exit_dx": 696.0,
+          "action_counts": [
+            125,
+            167,
+            136,
+            155,
+            138,
+            144,
+            135
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "random",
+          "seed": 1017,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 467,
+          "episode_return": -1589995.6999999997,
+          "final_progress_px": 43,
+          "max_progress_px": 55,
+          "max_progress_fraction": 0.07890961262553801,
+          "final_exit_dx": 654.0,
+          "action_counts": [
+            63,
+            61,
+            67,
+            65,
+            62,
+            73,
+            76
+          ],
+          "exploratory_actions": 467
+        },
+        {
+          "policy": "random",
+          "seed": 1018,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 380,
+          "episode_return": -1120000.5999999999,
+          "final_progress_px": -5,
+          "max_progress_px": 6,
+          "max_progress_fraction": 0.00860832137733142,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            59,
+            46,
+            50,
+            58,
+            65,
+            46,
+            56
+          ],
+          "exploratory_actions": 380
+        },
+        {
+          "policy": "random",
+          "seed": 1019,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -2549998.2000000007,
+          "final_progress_px": 18,
+          "max_progress_px": 52,
+          "max_progress_fraction": 0.0746054519368723,
+          "final_exit_dx": 679.0,
+          "action_counts": [
+            153,
+            155,
+            138,
+            142,
+            157,
+            133,
+            122
+          ],
+          "exploratory_actions": 1000
+        },
+        {
+          "policy": "untrained",
+          "seed": 1000,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -190000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 5,
+          "max_progress_fraction": 0.007173601147776184,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            19,
+            17,
+            919,
+            15,
+            11,
+            11,
+            8
+          ],
+          "exploratory_actions": 95
+        },
+        {
+          "policy": "untrained",
+          "seed": 1001,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -170000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            8,
+            11,
+            937,
+            11,
+            16,
+            8,
+            9
+          ],
+          "exploratory_actions": 81
+        },
+        {
+          "policy": "untrained",
+          "seed": 1002,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -290000.6,
+          "final_progress_px": -6,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 703.0,
+          "action_counts": [
+            20,
+            15,
+            907,
+            12,
+            17,
+            14,
+            15
+          ],
+          "exploratory_actions": 111
+        },
+        {
+          "policy": "untrained",
+          "seed": 1003,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -310000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            11,
+            19,
+            909,
+            14,
+            16,
+            18,
+            13
+          ],
+          "exploratory_actions": 103
+        },
+        {
+          "policy": "untrained",
+          "seed": 1004,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 417,
+          "episode_return": -240000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            12,
+            5,
+            377,
+            5,
+            4,
+            4,
+            10
+          ],
+          "exploratory_actions": 44
+        },
+        {
+          "policy": "untrained",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 790,
+          "episode_return": -320000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            12,
+            7,
+            728,
+            13,
+            8,
+            10,
+            12
+          ],
+          "exploratory_actions": 71
+        },
+        {
+          "policy": "untrained",
+          "seed": 1006,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -300000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            12,
+            12,
+            919,
+            10,
+            17,
+            14,
+            16
+          ],
+          "exploratory_actions": 95
+        },
+        {
+          "policy": "untrained",
+          "seed": 1007,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 807,
+          "episode_return": -380000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            11,
+            7,
+            741,
+            8,
+            12,
+            17,
+            11
+          ],
+          "exploratory_actions": 77
+        },
+        {
+          "policy": "untrained",
+          "seed": 1008,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 553,
+          "episode_return": -300000.1,
+          "final_progress_px": -1,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 698.0,
+          "action_counts": [
+            4,
+            7,
+            505,
+            6,
+            11,
+            9,
+            11
+          ],
+          "exploratory_actions": 62
+        },
+        {
+          "policy": "untrained",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 768,
+          "episode_return": -260000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            13,
+            10,
+            706,
+            12,
+            11,
+            5,
+            11
+          ],
+          "exploratory_actions": 81
+        },
+        {
+          "policy": "untrained",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 712,
+          "episode_return": -330000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            10,
+            12,
+            647,
+            13,
+            7,
+            12,
+            11
+          ],
+          "exploratory_actions": 73
+        },
+        {
+          "policy": "untrained",
+          "seed": 1011,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 414,
+          "episode_return": -170000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            6,
+            3,
+            382,
+            11,
+            5,
+            2,
+            5
+          ],
+          "exploratory_actions": 38
+        },
+        {
+          "policy": "untrained",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 739,
+          "episode_return": -340001.0,
+          "final_progress_px": -10,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 707.0,
+          "action_counts": [
+            8,
+            16,
+            674,
+            7,
+            10,
+            16,
+            8
+          ],
+          "exploratory_actions": 76
+        },
+        {
+          "policy": "untrained",
+          "seed": 1013,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -230000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            12,
+            17,
+            909,
+            21,
+            18,
+            9,
+            14
+          ],
+          "exploratory_actions": 110
+        },
+        {
+          "policy": "untrained",
+          "seed": 1014,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -250000.5,
+          "final_progress_px": -5,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 702.0,
+          "action_counts": [
+            11,
+            21,
+            911,
+            15,
+            17,
+            13,
+            12
+          ],
+          "exploratory_actions": 106
+        },
+        {
+          "policy": "untrained",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 931,
+          "episode_return": -379999.6,
+          "final_progress_px": 4,
+          "max_progress_px": 4,
+          "max_progress_fraction": 0.005738880918220947,
+          "final_exit_dx": 693.0,
+          "action_counts": [
+            16,
+            15,
+            852,
+            9,
+            11,
+            15,
+            13
+          ],
+          "exploratory_actions": 93
+        },
+        {
+          "policy": "untrained",
+          "seed": 1016,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 646,
+          "episode_return": -280000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            3,
+            11,
+            600,
+            8,
+            6,
+            9,
+            9
+          ],
+          "exploratory_actions": 57
+        },
+        {
+          "policy": "untrained",
+          "seed": 1017,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -300000.0,
+          "final_progress_px": 0,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 697.0,
+          "action_counts": [
+            11,
+            24,
+            899,
+            19,
+            17,
+            15,
+            15
+          ],
+          "exploratory_actions": 115
+        },
+        {
+          "policy": "untrained",
+          "seed": 1018,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -240001.5,
+          "final_progress_px": -15,
+          "max_progress_px": 0,
+          "max_progress_fraction": 0.0,
+          "final_exit_dx": 712.0,
+          "action_counts": [
+            16,
+            14,
+            916,
+            18,
+            12,
+            11,
+            13
+          ],
+          "exploratory_actions": 98
+        },
+        {
+          "policy": "untrained",
+          "seed": 1019,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -209999.5,
+          "final_progress_px": 5,
+          "max_progress_px": 5,
+          "max_progress_fraction": 0.007173601147776184,
+          "final_exit_dx": 692.0,
+          "action_counts": [
+            15,
+            19,
+            912,
+            14,
+            19,
+            8,
+            13
+          ],
+          "exploratory_actions": 104
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1000,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 133,
+          "episode_return": 80071.7,
+          "final_progress_px": 717,
+          "max_progress_px": 717,
+          "max_progress_fraction": 1.0286944045911048,
+          "final_exit_dx": -20.0,
+          "action_counts": [
+            2,
+            44,
+            2,
+            3,
+            80,
+            2,
+            0
+          ],
+          "exploratory_actions": 11
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1001,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 78,
+          "episode_return": -99965.6,
+          "final_progress_px": 349,
+          "max_progress_px": 349,
+          "max_progress_fraction": 0.5007173601147776,
+          "final_exit_dx": 348.0,
+          "action_counts": [
+            2,
+            42,
+            1,
+            1,
+            32,
+            0,
+            0
+          ],
+          "exploratory_actions": 8
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1002,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -289535.2000000002,
+          "final_progress_px": 4648,
+          "max_progress_px": 4648,
+          "max_progress_fraction": 6.668579626972741,
+          "final_exit_dx": -3951.0,
+          "action_counts": [
+            20,
+            627,
+            23,
+            12,
+            289,
+            14,
+            15
+          ],
+          "exploratory_actions": 111
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1003,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 66,
+          "episode_return": -119965.79999999999,
+          "final_progress_px": 347,
+          "max_progress_px": 347,
+          "max_progress_fraction": 0.49784791965566716,
+          "final_exit_dx": 350.0,
+          "action_counts": [
+            0,
+            33,
+            0,
+            0,
+            31,
+            1,
+            1
+          ],
+          "exploratory_actions": 4
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1004,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 521,
+          "episode_return": -299782.59999999974,
+          "final_progress_px": 2179,
+          "max_progress_px": 2179,
+          "max_progress_fraction": 3.126255380200861,
+          "final_exit_dx": -1482.0,
+          "action_counts": [
+            12,
+            262,
+            4,
+            5,
+            218,
+            7,
+            13
+          ],
+          "exploratory_actions": 51
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 107,
+          "episode_return": -159966.1,
+          "final_progress_px": 344,
+          "max_progress_px": 344,
+          "max_progress_fraction": 0.4935437589670014,
+          "final_exit_dx": 353.0,
+          "action_counts": [
+            3,
+            66,
+            1,
+            0,
+            31,
+            1,
+            5
+          ],
+          "exploratory_actions": 10
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1006,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 66,
+          "episode_return": -129966.5,
+          "final_progress_px": 340,
+          "max_progress_px": 340,
+          "max_progress_fraction": 0.4878048780487805,
+          "final_exit_dx": 357.0,
+          "action_counts": [
+            0,
+            35,
+            0,
+            1,
+            27,
+            1,
+            2
+          ],
+          "exploratory_actions": 6
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1007,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 90,
+          "episode_return": -139965.2,
+          "final_progress_px": 349,
+          "max_progress_px": 349,
+          "max_progress_fraction": 0.5007173601147776,
+          "final_exit_dx": 348.0,
+          "action_counts": [
+            1,
+            53,
+            0,
+            0,
+            32,
+            3,
+            1
+          ],
+          "exploratory_actions": 6
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1008,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 131,
+          "episode_return": -179966.5,
+          "final_progress_px": 340,
+          "max_progress_px": 340,
+          "max_progress_fraction": 0.4878048780487805,
+          "final_exit_dx": 357.0,
+          "action_counts": [
+            2,
+            60,
+            4,
+            0,
+            57,
+            4,
+            4
+          ],
+          "exploratory_actions": 18
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 113,
+          "episode_return": -139966.0,
+          "final_progress_px": 345,
+          "max_progress_px": 345,
+          "max_progress_fraction": 0.4949784791965567,
+          "final_exit_dx": 352.0,
+          "action_counts": [
+            2,
+            41,
+            4,
+            0,
+            62,
+            0,
+            4
+          ],
+          "exploratory_actions": 15
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 120,
+          "episode_return": -139965.6,
+          "final_progress_px": 351,
+          "max_progress_px": 351,
+          "max_progress_fraction": 0.503586800573888,
+          "final_exit_dx": 346.0,
+          "action_counts": [
+            1,
+            77,
+            2,
+            3,
+            33,
+            2,
+            2
+          ],
+          "exploratory_actions": 14
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1011,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 146,
+          "episode_return": 80065.69999999998,
+          "final_progress_px": 657,
+          "max_progress_px": 657,
+          "max_progress_fraction": 0.9426111908177905,
+          "final_exit_dx": 40.0,
+          "action_counts": [
+            2,
+            40,
+            3,
+            2,
+            97,
+            1,
+            1
+          ],
+          "exploratory_actions": 12
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 71,
+          "episode_return": -109964.6,
+          "final_progress_px": 354,
+          "max_progress_px": 354,
+          "max_progress_fraction": 0.5078909612625538,
+          "final_exit_dx": 343.0,
+          "action_counts": [
+            0,
+            39,
+            2,
+            0,
+            29,
+            1,
+            0
+          ],
+          "exploratory_actions": 7
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1013,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 44,
+          "episode_return": -109964.5,
+          "final_progress_px": 371,
+          "max_progress_px": 371,
+          "max_progress_fraction": 0.5322812051649928,
+          "final_exit_dx": 326.0,
+          "action_counts": [
+            0,
+            15,
+            0,
+            0,
+            28,
+            0,
+            1
+          ],
+          "exploratory_actions": 3
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1014,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 100,
+          "episode_return": -129966.20000000001,
+          "final_progress_px": 333,
+          "max_progress_px": 338,
+          "max_progress_fraction": 0.48493543758967,
+          "final_exit_dx": 364.0,
+          "action_counts": [
+            2,
+            63,
+            1,
+            0,
+            31,
+            2,
+            1
+          ],
+          "exploratory_actions": 9
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 81,
+          "episode_return": -119965.8,
+          "final_progress_px": 347,
+          "max_progress_px": 347,
+          "max_progress_fraction": 0.49784791965566716,
+          "final_exit_dx": 350.0,
+          "action_counts": [
+            2,
+            77,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "exploratory_actions": 5
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1016,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 497,
+          "episode_return": -259787.09999999983,
+          "final_progress_px": 2137,
+          "max_progress_px": 2137,
+          "max_progress_fraction": 3.065997130559541,
+          "final_exit_dx": -1440.0,
+          "action_counts": [
+            3,
+            242,
+            13,
+            6,
+            217,
+            8,
+            8
+          ],
+          "exploratory_actions": 48
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1017,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 126,
+          "episode_return": -149965.2,
+          "final_progress_px": 352,
+          "max_progress_px": 352,
+          "max_progress_fraction": 0.5050215208034433,
+          "final_exit_dx": 345.0,
+          "action_counts": [
+            0,
+            65,
+            5,
+            2,
+            49,
+            2,
+            3
+          ],
+          "exploratory_actions": 18
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1018,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "health_depleted"
+          ],
+          "steps": 323,
+          "episode_return": -169823.5,
+          "final_progress_px": 1770,
+          "max_progress_px": 1770,
+          "max_progress_fraction": 2.539454806312769,
+          "final_exit_dx": -1073.0,
+          "action_counts": [
+            6,
+            75,
+            6,
+            8,
+            221,
+            3,
+            4
+          ],
+          "exploratory_actions": 33
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "seed": 1019,
+          "outcome": "truncation",
+          "level_complete": false,
+          "alive": true,
+          "terminated": false,
+          "truncated": true,
+          "termination_causes": [
+            "time_limit"
+          ],
+          "steps": 1000,
+          "episode_return": -209528.09999999974,
+          "final_progress_px": 4719,
+          "max_progress_px": 4719,
+          "max_progress_fraction": 6.770444763271162,
+          "final_exit_dx": -4022.0,
+          "action_counts": [
+            15,
+            618,
+            102,
+            14,
+            230,
+            8,
+            13
+          ],
+          "exploratory_actions": 104
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1000,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 153,
+          "episode_return": 80067.4,
+          "final_progress_px": 674,
+          "max_progress_px": 674,
+          "max_progress_fraction": 0.9670014347202296,
+          "final_exit_dx": 23.0,
+          "action_counts": [
+            2,
+            117,
+            2,
+            7,
+            23,
+            2,
+            0
+          ],
+          "exploratory_actions": 11
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1001,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 78,
+          "episode_return": -99965.8,
+          "final_progress_px": 347,
+          "max_progress_px": 347,
+          "max_progress_fraction": 0.49784791965566716,
+          "final_exit_dx": 350.0,
+          "action_counts": [
+            2,
+            62,
+            1,
+            3,
+            10,
+            0,
+            0
+          ],
+          "exploratory_actions": 8
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1002,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 204,
+          "episode_return": 80066.3,
+          "final_progress_px": 663,
+          "max_progress_px": 663,
+          "max_progress_fraction": 0.9512195121951219,
+          "final_exit_dx": 34.0,
+          "action_counts": [
+            5,
+            143,
+            8,
+            6,
+            40,
+            1,
+            1
+          ],
+          "exploratory_actions": 26
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1003,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 66,
+          "episode_return": -119966.2,
+          "final_progress_px": 343,
+          "max_progress_px": 343,
+          "max_progress_fraction": 0.4921090387374462,
+          "final_exit_dx": 354.0,
+          "action_counts": [
+            0,
+            51,
+            0,
+            4,
+            9,
+            1,
+            1
+          ],
+          "exploratory_actions": 4
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1004,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 143,
+          "episode_return": 50065.899999999994,
+          "final_progress_px": 659,
+          "max_progress_px": 659,
+          "max_progress_fraction": 0.945480631276901,
+          "final_exit_dx": 38.0,
+          "action_counts": [
+            4,
+            114,
+            0,
+            6,
+            14,
+            1,
+            4
+          ],
+          "exploratory_actions": 15
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1005,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 107,
+          "episode_return": -159966.1,
+          "final_progress_px": 344,
+          "max_progress_px": 344,
+          "max_progress_fraction": 0.4935437589670014,
+          "final_exit_dx": 353.0,
+          "action_counts": [
+            3,
+            84,
+            1,
+            2,
+            11,
+            1,
+            5
+          ],
+          "exploratory_actions": 10
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1006,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 68,
+          "episode_return": -129965.9,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            0,
+            51,
+            0,
+            5,
+            9,
+            1,
+            2
+          ],
+          "exploratory_actions": 6
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1007,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 90,
+          "episode_return": -139965.2,
+          "final_progress_px": 349,
+          "max_progress_px": 349,
+          "max_progress_fraction": 0.5007173601147776,
+          "final_exit_dx": 348.0,
+          "action_counts": [
+            1,
+            77,
+            0,
+            2,
+            6,
+            3,
+            1
+          ],
+          "exploratory_actions": 6
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1008,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 133,
+          "episode_return": -179965.90000000002,
+          "final_progress_px": 346,
+          "max_progress_px": 346,
+          "max_progress_fraction": 0.4964131994261119,
+          "final_exit_dx": 351.0,
+          "action_counts": [
+            2,
+            95,
+            4,
+            4,
+            20,
+            4,
+            4
+          ],
+          "exploratory_actions": 18
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1009,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 113,
+          "episode_return": -139966.0,
+          "final_progress_px": 345,
+          "max_progress_px": 345,
+          "max_progress_fraction": 0.4949784791965567,
+          "final_exit_dx": 352.0,
+          "action_counts": [
+            2,
+            82,
+            4,
+            1,
+            20,
+            0,
+            4
+          ],
+          "exploratory_actions": 15
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1010,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 126,
+          "episode_return": -139966.40000000002,
+          "final_progress_px": 341,
+          "max_progress_px": 341,
+          "max_progress_fraction": 0.48923959827833574,
+          "final_exit_dx": 356.0,
+          "action_counts": [
+            2,
+            90,
+            2,
+            10,
+            18,
+            2,
+            2
+          ],
+          "exploratory_actions": 14
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1011,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 178,
+          "episode_return": 80073.29999999999,
+          "final_progress_px": 733,
+          "max_progress_px": 733,
+          "max_progress_fraction": 1.0516499282639886,
+          "final_exit_dx": -36.0,
+          "action_counts": [
+            3,
+            128,
+            4,
+            6,
+            35,
+            1,
+            1
+          ],
+          "exploratory_actions": 17
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1012,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 71,
+          "episode_return": -109965.0,
+          "final_progress_px": 350,
+          "max_progress_px": 350,
+          "max_progress_fraction": 0.5021520803443329,
+          "final_exit_dx": 347.0,
+          "action_counts": [
+            0,
+            53,
+            2,
+            4,
+            11,
+            1,
+            0
+          ],
+          "exploratory_actions": 7
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1013,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 44,
+          "episode_return": -109964.5,
+          "final_progress_px": 371,
+          "max_progress_px": 371,
+          "max_progress_fraction": 0.5322812051649928,
+          "final_exit_dx": 326.0,
+          "action_counts": [
+            0,
+            32,
+            0,
+            2,
+            9,
+            0,
+            1
+          ],
+          "exploratory_actions": 3
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1014,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 106,
+          "episode_return": -129965.6,
+          "final_progress_px": 349,
+          "max_progress_px": 349,
+          "max_progress_fraction": 0.5007173601147776,
+          "final_exit_dx": 348.0,
+          "action_counts": [
+            3,
+            88,
+            1,
+            4,
+            7,
+            2,
+            1
+          ],
+          "exploratory_actions": 10
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1015,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 81,
+          "episode_return": -119966.0,
+          "final_progress_px": 345,
+          "max_progress_px": 345,
+          "max_progress_fraction": 0.4949784791965567,
+          "final_exit_dx": 352.0,
+          "action_counts": [
+            2,
+            74,
+            0,
+            3,
+            0,
+            1,
+            1
+          ],
+          "exploratory_actions": 5
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1016,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 190,
+          "episode_return": 40065.69999999997,
+          "final_progress_px": 657,
+          "max_progress_px": 657,
+          "max_progress_fraction": 0.9426111908177905,
+          "final_exit_dx": 40.0,
+          "action_counts": [
+            0,
+            134,
+            4,
+            6,
+            40,
+            3,
+            3
+          ],
+          "exploratory_actions": 19
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1017,
+          "outcome": "death",
+          "level_complete": false,
+          "alive": false,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "water"
+          ],
+          "steps": 126,
+          "episode_return": -149965.6,
+          "final_progress_px": 348,
+          "max_progress_px": 348,
+          "max_progress_fraction": 0.49928263988522237,
+          "final_exit_dx": 349.0,
+          "action_counts": [
+            0,
+            80,
+            5,
+            6,
+            30,
+            2,
+            3
+          ],
+          "exploratory_actions": 18
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1018,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 143,
+          "episode_return": 70072.59999999998,
+          "final_progress_px": 726,
+          "max_progress_px": 726,
+          "max_progress_fraction": 1.0416068866571018,
+          "final_exit_dx": -29.0,
+          "action_counts": [
+            0,
+            97,
+            1,
+            9,
+            33,
+            1,
+            2
+          ],
+          "exploratory_actions": 13
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "seed": 1019,
+          "outcome": "success",
+          "level_complete": true,
+          "alive": true,
+          "terminated": true,
+          "truncated": false,
+          "termination_causes": [
+            "level_complete"
+          ],
+          "steps": 167,
+          "episode_return": 70073.49999999997,
+          "final_progress_px": 735,
+          "max_progress_px": 735,
+          "max_progress_fraction": 1.054519368723099,
+          "final_exit_dx": -38.0,
+          "action_counts": [
+            3,
+            101,
+            2,
+            7,
+            51,
+            0,
+            3
+          ],
+          "exploratory_actions": 15
+        }
+      ],
+      "summaries": [
+        {
+          "policy": "random",
+          "episodes": 20,
+          "successes": 0,
+          "deaths": 10,
+          "truncations": 10,
+          "success_rate": 0.0,
+          "termination_causes": {
+            "health_depleted": 10,
+            "time_limit": 10
+          },
+          "action_counts": [
+            2184,
+            2211,
+            2169,
+            2130,
+            2196,
+            2143,
+            2111
+          ],
+          "action_distribution": [
+            0.14421553090332806,
+            0.14599841521394613,
+            0.14322503961965136,
+            0.14064976228209192,
+            0.1450079239302694,
+            0.1415081880612784,
+            0.13939513998943476
+          ],
+          "mean_steps": 757.2,
+          "mean_episode_return": -2175999.215,
+          "mean_final_progress_px": 7.6,
+          "mean_max_progress_px": 27.6,
+          "mean_max_progress_fraction": 0.03959827833572453,
+          "std_return": 639096.0956107134
+        },
+        {
+          "policy": "untrained",
+          "episodes": 20,
+          "successes": 0,
+          "deaths": 10,
+          "truncations": 10,
+          "success_rate": 0.0,
+          "termination_causes": {
+            "time_limit": 10,
+            "health_depleted": 10
+          },
+          "action_counts": [
+            230,
+            262,
+            15350,
+            241,
+            245,
+            220,
+            229
+          ],
+          "action_distribution": [
+            0.013709244799427788,
+            0.015616617988913393,
+            0.9149430768313763,
+            0.014364904333313465,
+            0.014603325981999166,
+            0.013113190677713537,
+            0.013649639387256362
+          ],
+          "mean_steps": 838.85,
+          "mean_episode_return": -274500.24000000005,
+          "mean_final_progress_px": -2.4,
+          "mean_max_progress_px": 0.7,
+          "mean_max_progress_fraction": 0.0010043041606886658,
+          "std_return": 60619.72401954993
+        },
+        {
+          "policy": "checkpoint-1:dqn_1000.pt",
+          "episodes": 20,
+          "successes": 2,
+          "deaths": 16,
+          "truncations": 2,
+          "success_rate": 0.1,
+          "termination_causes": {
+            "level_complete": 2,
+            "water": 13,
+            "time_limit": 2,
+            "health_depleted": 3
+          },
+          "action_counts": [
+            75,
+            2574,
+            173,
+            57,
+            1794,
+            61,
+            79
+          ],
+          "action_distribution": [
+            0.015582796592561812,
+            0.5348015790567214,
+            0.03594431747350925,
+            0.011842925410346978,
+            0.37274049449407853,
+            0.012674007895283607,
+            0.01641387907749844
+          ],
+          "mean_steps": 240.65,
+          "mean_episode_return": -139893.63499999995,
+          "mean_final_progress_px": 1067.45,
+          "mean_max_progress_px": 1067.7,
+          "mean_max_progress_fraction": 1.5318507890961262,
+          "std_return": 92555.5003743228
+        },
+        {
+          "policy": "checkpoint-2:final.pt",
+          "episodes": 20,
+          "successes": 7,
+          "deaths": 13,
+          "truncations": 0,
+          "success_rate": 0.35,
+          "termination_causes": {
+            "level_complete": 7,
+            "water": 13
+          },
+          "action_counts": [
+            34,
+            1753,
+            41,
+            97,
+            396,
+            27,
+            39
+          ],
+          "action_distribution": [
+            0.014243820695433599,
+            0.7343946376204441,
+            0.01717637201508169,
+            0.040636782572266446,
+            0.16589861751152074,
+            0.011311269375785506,
+            0.016338500209467952
+          ],
+          "mean_steps": 119.35,
+          "mean_episode_return": -62953.475,
+          "mean_final_progress_px": 468.55,
+          "mean_max_progress_px": 468.55,
+          "mean_max_progress_fraction": 0.6722381635581062,
+          "std_return": 97438.2164869148
+        }
+      ]
+    }
+  ]
+}
