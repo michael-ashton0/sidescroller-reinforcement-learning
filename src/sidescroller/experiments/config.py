@@ -90,3 +90,13 @@ def load_config(path=None):
                                 SimulationSettings(**data.get('simulation', {})))
     except TypeError as exc:
         raise ValueError(f'Invalid configuration: {exc}') from exc
+
+
+def saved_config(data):
+    """Restore resolved run settings and reject incompatible simulation constants."""
+    config = ExperimentConfig(TrainingSettings(**data['training']),
+                              RewardSettings(**data['reward']),
+                              SimulationSettings(**data['simulation']))
+    if data['simulation_constants'] != simulation_constants():
+        raise ValueError('Saved simulation constants differ from this installation')
+    return config

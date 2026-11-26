@@ -148,3 +148,35 @@ CI runs automated outcome, seed/trace reproducibility, checkpoint identity,
 inference immutability, output, observation-aliasing, and render parity tests,
 then evaluates a freshly trained smoke checkpoint alongside both baselines.
 CI artifacts validate the harness, not long-run learning quality.
+
+## Practical diagnostic workflow
+
+1. Evaluate the chosen checkpoint with `--trajectories`, fixed seeds, and a new
+   output directory. Run separate greedy and epsilon-greedy suites.
+2. Open `comparison.md` for outcomes and action proportions. Use `results.json`
+   to select a specific policy ID and successful or failing episode seed.
+3. Run `sidescroller-play --evaluation DIRECTORY --policy ID --seed SEED`.
+   This replays recorded actions, restores the suite's reward/limit/seed settings,
+   and verifies observations, rewards, and terminal flags at every transition.
+   It never substitutes a fresh greedy rollout for an exploratory success.
+4. Compare with `sidescroller-play --run RUN_DIRECTORY --seed SEED`, which runs
+   the final saved policy greedily using the run's stored settings. Add
+   `--epsilon 0.1` to deliberately explore; this fresh rollout uses evaluation's
+   action-selection RNG convention, but may use different settings from your suite.
+5. Inspect the recorded transition before failure: action, Q-values, terrain
+   probes and observation. Persistent left/right output is a finding about that
+   policy, not proof of an architecture bug. Check checkpoint identity and action
+   mapping before proposing training changes.
+
+Recorded replay requires a complete trajectory produced with `--trajectories`.
+It rejects setting overrides and incompatible saved simulation constants.
+Observation/reward/ending divergence fails loudly. It does not verify every
+hidden enemy state or guarantee identical pixels across platforms; it also does
+not rerun the network or validate its Q estimates. Replay is useful even if the
+original checkpoint has moved. For live inference use weights or `--run`.
+
+`--play-after` on training is optional and always shows the final greedy policy
+using the resolved training settings. Weights and completion status are saved
+before playback, and the headless environment is closed before opening a window.
+A playback/display error does not rewrite a successful training result as failed.
+Use `--run` later when training on a machine without a display.

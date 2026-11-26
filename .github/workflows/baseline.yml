@@ -17,9 +17,12 @@ jobs:
           cache: pip
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
-      - run: sidescroller-train --config configs/baseline.toml --episodes 2 --max-steps 100 --batch-size 16 --seed 7 --output /tmp/dqn-smoke.pt
-      - run: sidescroller-evaluate --config configs/baseline.toml --policy random --policy untrained --checkpoint /tmp/dqn-smoke.pt --seeds 7 8 --max-steps 100 --trajectories --output /tmp/evaluation-smoke
+      - run: sidescroller-train --config configs/ci.toml --episodes 2 --max-steps 100 --batch-size 16 --seed 7 --output /tmp/dqn-smoke.pt
+      - run: sidescroller-evaluate --config configs/ci.toml --policy random --policy untrained --checkpoint /tmp/dqn-smoke.pt --seeds 7 8 --max-steps 100 --trajectories --output /tmp/evaluation-smoke
+      - run: sidescroller-evaluate --config configs/ci.toml --checkpoint /tmp/dqn-smoke.pt --seeds 7 8 --max-steps 100 --selection epsilon-greedy --epsilon 0.1 --trajectories --output /tmp/evaluation-exploratory
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-smoke
-          path: /tmp/evaluation-smoke
+          path: |
+            /tmp/evaluation-smoke
+            /tmp/evaluation-exploratory

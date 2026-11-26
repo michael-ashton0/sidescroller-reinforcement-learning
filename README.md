@@ -146,3 +146,35 @@ CI installs the package, runs unittest, runs two 100-step training episodes, and
 evaluates random, untrained, and the resulting saved policy on identical seeds.
 Evaluation artifacts are uploaded for inspection.
 Failures or nonfinite losses fail the job. No extended training is part of this phase.
+
+## Convenient playback and investigating a discrepancy
+
+```sh
+# Save training, then immediately watch its final greedy policy
+sidescroller-train --config configs/baseline.toml --play-after
+
+# Restore an existing run's saved settings and final weights
+sidescroller-play --run runs/<run-id>
+
+# Explore deliberately (defaults remain greedy)
+sidescroller-play --run runs/<run-id> --seed 1000 --epsilon 0.1
+
+# Reproduce one recorded evaluation episode, with verification
+sidescroller-play --evaluation runs/eval-greedy \
+  --policy 'checkpoint-1:dqn_1000.pt' --seed 1000
+```
+
+For the last command, select the exact policy ID and seed from `results.json`.
+The evaluation must have used `--trajectories`. Recorded playback restores suite
+settings, replays saved actions, and checks observations, rewards, and ending
+flags; it needs no checkpoint. It rejects configuration/epsilon/limit overrides.
+`--fps 0` disables frame pacing. Escape stops playback without completing verification.
+
+When visual playback differs from reported success, first replay a successful
+recorded episode, then compare a greedy episode of the same checkpoint. This
+separates exploratory success from greedy behavior without guessing from return.
+See [the diagnostic workflow](docs/evaluation.md#practical-diagnostic-workflow).
+
+CI uses `configs/ci.toml`, a fixed fixture independent of experiment settings in
+`configs/baseline.toml`. Keep CI short and explicit; valid experimental config
+changes should not require changing regression expectations.

@@ -1,6 +1,7 @@
 """Short, reproducible DQN training; with explicit experiment configuration."""
 import argparse
 import random
+import os
 from dataclasses import replace
 from sidescroller.experiments.config import load_config
 from sidescroller.experiments.runs import create_run, append_metrics, write_json
@@ -58,6 +59,7 @@ def main():
     parser.add_argument('--output', type=Path, help='Optional additional weights export')
     parser.add_argument('--run-dir', type=Path, help='New run directory; must not already exist')
     parser.add_argument('--load', type=Path, help='Load weights only, not full training state')
+    parser.add_argument('--play-after', action='store_true', help='Show final greedy policy after saving training')
     args = parser.parse_args()
     try:
         config = load_config(args.config)
@@ -74,6 +76,7 @@ def main():
     torch.set_num_threads(t.torch_threads)
     directory = create_run(config, args.run_dir, args.config, args.load)
     env = None
+    original_video_driver = os.environ.get('SDL_VIDEODRIVER')
     try:
         env = ShooterEnv(max_episode_steps=t.max_steps, reward_settings=config.reward)
         online = DQN(9, 7, lr_alpha=t.learning_rate).to(t.device)
@@ -109,6 +112,19 @@ def main():
     finally:
         if env is not None:
             env.close()
+    # Playback is separate from training status: a display failure must not mark
+    # successfully saved training as failed. Close headless Pygame first.
+    if args.play_after:
+        from sidescroller.rl.playback import main as play
+        import pygame
+        if original_video_driver is None:
+            os.environ.pop('SDL_VIDEODRIVER', None)
+        else:
+            os.environ['SDL_VIDEODRIVER'] = original_video_driver
+        try:
+            play(checkpoint, config)
+        finally:
+            pygame.quit()
 
 
 if __name__ == '__main__':

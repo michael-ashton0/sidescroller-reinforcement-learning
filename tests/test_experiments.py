@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from dataclasses import replace
 from sidescroller.env import ShooterEnv
+from sidescroller.settings import RewardSettings
 from sidescroller.experiments.config import ExperimentConfig, load_config
 from trajectory import snapshot
 
@@ -37,7 +38,8 @@ class ExperimentTests(unittest.TestCase):
                 os.chdir(previous)
 
     def test_baseline_config_and_validation(self):
-        self.assertEqual(load_config(ROOT / 'configs/baseline.toml'), ExperimentConfig())
+        self.assertEqual(load_config(ROOT / 'configs/ci.toml').reward, RewardSettings())
+        load_config(ROOT / 'configs/baseline.toml')
         default = ExperimentConfig()
         for changes in ({'batch_size': 0}, {'episodes': True}, {'gamma': 1.2},
                         {'learning_rate': float('nan')}, {'epsilon_min': 2},
@@ -56,7 +58,7 @@ class ExperimentTests(unittest.TestCase):
             directory = Path(folder)
             run = directory / 'run'
             command = [sys.executable, '-m', 'sidescroller.rl.train', '--config',
-                       str(ROOT / 'configs/baseline.toml'), '--episodes', '2', '--max-steps', '20',
+                       str(ROOT / 'configs/ci.toml'), '--episodes', '2', '--max-steps', '20',
                        '--batch-size', '8', '--seed', '7', '--run-dir', str(run)]
             result = subprocess.run(command, cwd=folder, env=dict(os.environ), capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
