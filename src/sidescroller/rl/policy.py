@@ -2,11 +2,29 @@
 import numpy as np
 import torch
 from sidescroller.rl.model import DQN
+from sidescroller.observations import observation_metadata
 
 
-def load_policy(path, device='cpu'):
-    model = DQN(9, 7).to(device)
-    model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+def save_policy(model, path, observation_mode='baseline'):
+    """Self-describing weights export, deliberately not a resumable trainer state."""
+    torch.save({'format_version': 1, 'observation': observation_metadata(observation_mode),
+                'state_dict': model.state_dict()}, path)
+
+
+def load_policy(path, device='cpu', observation_mode='baseline', lr_alpha=1e-4):
+    expected = observation_metadata(observation_mode)
+    payload = torch.load(path, map_location=device, weights_only=True)
+    if 'state_dict' in payload:
+        if payload.get('format_version') != 1 or payload.get('observation') != expected:
+            raise ValueError('Checkpoint observation representation mismatch')
+        weights = payload['state_dict']
+    else:
+        # Historical bare state_dict exports have exactly the original representation.
+        if observation_mode != 'baseline':
+            raise ValueError('Historical weights require baseline observation representation')
+        weights = payload
+    model = DQN(expected['dimension'], 7, lr_alpha=lr_alpha).to(device)
+    model.load_state_dict(weights, strict=True)
     model.eval()
     return model
 

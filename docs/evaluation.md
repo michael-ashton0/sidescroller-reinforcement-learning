@@ -1,7 +1,10 @@
 # Evaluation methodology
 
 `sidescroller-evaluate` (or `python -m sidescroller.rl.evaluate`) performs inference
-only, on CPU, with the existing 9-input DQN. Each requested policy receives the
+only, on CPU, with the selected observation representation and custom DQN.
+The default remains the original nine inputs. Use `--observation MODE` or the
+config's `[observation]` section; checkpoint metadata must match exactly.
+See [Phase 2B observation definitions and scaling](phase2b-observations.md). Each requested policy receives the
 same ordered episode seeds, reward coefficients, level, and step budget.
 Environments run sequentially because Pygame owns global display state.
 
@@ -114,7 +117,7 @@ do not establish a reliable greedy policy. Compare with random and untrained
 baselines under the same exploration setting to look for evidence of useful
 learned behavior. Q-values are estimates, not calibrated success probabilities.
 
-The observation's last terrain features are **water indicators**, despite the
+The **baseline** observation's last terrain features are **water indicators**, despite the
 older `tile` names. They inspect one column right of the player at center row
 and the row below, regardless of facing direction. Solid tiles 0–8 and empty
 tiles -1 both yield 0; water 9–10 yields 1. Out-of-bounds yields 0, and airborne
@@ -122,7 +125,7 @@ forces both bits to 1. Tests confirm that replacing solid terrain with empty
 terrain leaves the entire observation unchanged at fixed player state.
 There is no explicit support-ahead signal, velocity vector, enemy geometry, or
 history. Position may permit memorizing a fixed layout, so this is a limitation
-rather than proof that the task is impossible. No observation changes are made.
+rather than proof that the task is impossible. Additional observation variants append motion and terrain features; baseline stays unchanged.
 
 ## Limits of the evidence
 

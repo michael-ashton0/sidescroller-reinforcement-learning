@@ -34,6 +34,7 @@ def create_run(config, run_dir=None, config_path=None, weights=None):
     write_json(directory / 'config.json', config.resolved())
     write_json(directory / 'metadata.json', {
         'started_utc': datetime.now(timezone.utc).isoformat(), 'git': git_state(),
+        'observation': config.resolved()['observation_metadata'],
         'seed': config.training.seed, 'config_path': str(Path(config_path).resolve()) if config_path else None,
         'weights_loaded': str(Path(weights).resolve()) if weights else None,
         'resume': False, 'python': platform.python_version(),

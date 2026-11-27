@@ -76,8 +76,8 @@ actual `level_complete` state.
 
 See [methodology and output definitions](docs/evaluation.md) and the
 [checkpoint findings](docs/phase2a-findings.md), including reproduced greedy
-water deaths and exploratory completions. The architecture, observation values,
-rewards, and physics are unchanged.
+water deaths and exploratory completions. Phase 2B adds configurable observations while preserving the baseline.
+See the [observation engineering report and controlled experiment](docs/phase2b-observations.md).
 
 ## Training details
 
@@ -101,7 +101,9 @@ the final weights for older workflows.
 
 `--load PATH` loads **model weights only** with device mapping. It starts a new
 run, fresh optimizer, replay, epsilon schedule, and random streams. Weight files 
-retain the baseline state-dict format. Playback takes a positional weights path 
+now include representation metadata and a `state_dict`; legacy bare state dictionaries
+remain supported for baseline. See `sidescroller.rl.policy.load_policy`. Playback
+takes a positional weights path
 and `--config`, using its seed, device, step limit, and reward settings. 
 
 Training defaults to CPU. The environment selects dummy video automatically for headless 
@@ -113,17 +115,23 @@ dummy drivers are explicitly selected. Concurrent headless/human environments ar
 `configs/baseline.toml` is the control center for training hyperparameters and all five reward
 coefficients. 
 
-Network architecture currently sits at 9 inputs, 256/128/64 hidden units, and 7 actions.
+Network inputs derive from the observation space (9/12/33/36 for baseline/motion/terrain/combined).
+Hidden units remain 256/128/64, with 7 actions. Use `--observation MODE` or
+`[observation] mode = "MODE"` in TOML. Baseline values are not normalized.
 
 Each run contains:
 
-- `config.json`: settings after CLI overrides & simulation constants.
+- `config.json`: settings after CLI overrides, simulation constants, observation mode,
+  dimension, feature names and scaling.
 - `metadata.json`: source checkout Git commit and dirty flag, base seed, dependency
   and Python versions, source config path, optional loaded weights, and checkpoint path.
 - `episodes.jsonl`: episode index, actual episode seed, epsilon, return, steps,
   ending reason, update count, and mean loss.
 - `checkpoints/final.pt`: portable model weights, with no optimizer/replay state.
 - `result.json`: completion and export paths, or failure information.
+- Optional `checkpoints/episode-NNNNNN.pt` and `evaluations/episode-NNNNNN.json`:
+  enable with `--checkpoint-every N` and `--evaluation-every N`. Evaluation uses
+  fixed `--evaluation-seed` and `--evaluation-episodes`, always greedily.
 
 Seeds cover Python/replay, NumPy, Torch, action sampling, and the
 independent enemy RNG.

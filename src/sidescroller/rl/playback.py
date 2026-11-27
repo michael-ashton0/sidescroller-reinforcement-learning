@@ -13,6 +13,7 @@ from sidescroller.experiments.config import load_config, saved_config
 from sidescroller.rl.model import DQN
 from sidescroller.rl.policy import load_policy, select_action
 from sidescroller.settings import FPS
+from sidescroller.observations import MODES, observation_space
 
 
 def visualize_episode(model=None, device='cpu', config=None, *, epsilon=0.0,
@@ -20,11 +21,11 @@ def visualize_episode(model=None, device='cpu', config=None, *, epsilon=0.0,
     config = config or load_config()
     if model is None and records is None and not random_policy:
         torch.manual_seed(config.training.seed)
-        model = DQN(9, 7)
+        model = DQN(observation_space(config.observation.mode).shape[0], 7)
     if model is not None:
         model.to(device).eval()
     env = ShooterEnv(render_mode='human', max_episode_steps=config.training.max_steps,
-                     reward_settings=config.reward)
+                     reward_settings=config.reward, observation_mode=config.observation.mode)
     clock = pygame.time.Clock()
     total_reward = 0.0
     try:
@@ -72,7 +73,7 @@ def visualize_episode(model=None, device='cpu', config=None, *, epsilon=0.0,
 
 def main(model_path, config=None, **kwargs):
     config = config or load_config()
-    return visualize_episode(load_policy(model_path, config.training.device),
+    return visualize_episode(load_policy(model_path, config.training.device, config.observation.mode),
                              config.training.device, config, **kwargs)
 
 
@@ -108,6 +109,7 @@ def cli():
     parser.add_argument('--policy', help='Exact policy ID in suite.json')
     parser.add_argument('--seed', type=int)
     parser.add_argument('--config', type=Path)
+    parser.add_argument('--observation', choices=MODES)
     parser.add_argument('--max-steps', type=int)
     parser.add_argument('--epsilon', type=float)
     parser.add_argument('--fps', type=int, default=FPS, help='0 runs without frame pacing')
@@ -117,7 +119,7 @@ def cli():
             raise ValueError('fps must be nonnegative')
         if args.evaluation:
             if (args.model_path or args.run or args.config or args.max_steps is not None
-                    or args.epsilon is not None or args.policy is None or args.seed is None):
+                    or args.observation is not None or args.epsilon is not None or args.policy is None or args.seed is None):
                 raise ValueError('Evaluation replay requires --policy and --seed; settings come from the suite')
             config, records = evaluation_replay(args.evaluation, args.policy, args.seed)
             visualize_episode(config=config, records=records, fps=args.fps)
@@ -131,6 +133,8 @@ def cli():
                 if args.model_path is None:
                     raise ValueError('Supply a weights path, --run, or --evaluation')
                 config, path = load_config(args.config), args.model_path
+            if args.observation:
+                config = replace(config, observation=replace(config.observation, mode=args.observation))
             changes = {k: v for k, v in dict(seed=args.seed, max_steps=args.max_steps).items() if v is not None}
             config = replace(config, training=replace(config.training, episodes=1, **changes))
             epsilon = args.epsilon if args.epsilon is not None else 0.0

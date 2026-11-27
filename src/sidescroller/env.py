@@ -9,6 +9,7 @@ import gymnasium as gym
 if _audio_driver is not None:
     os.environ['SDL_AUDIODRIVER'] = _audio_driver
 from gymnasium import spaces
+from sidescroller.observations import observation_space, observation_metadata, encode_observation
 from gymnasium.envs.registration import register
 from sidescroller.settings import SCREEN_WIDTH, SCREEN_HEIGHT, TILEMAP, DEFAULT_EPISODE_STEPS, RewardSettings
 from sidescroller.game.engine import GameEngine, TextBar
@@ -32,7 +33,7 @@ class ShooterEnv(gym.Env):
     }
 
     def __init__(self, render_mode=None, max_episode_steps=DEFAULT_EPISODE_STEPS,
-                 reward_settings=None):
+                 reward_settings=None, observation_mode='baseline'):
         '''
         Initializes a new Gymnasium environment for the Shooter Game. Loads the
         game engine into the background and defines the action space and the
@@ -44,6 +45,9 @@ class ShooterEnv(gym.Env):
             raise ValueError(f'Unsupported render mode: {render_mode}')
         if max_episode_steps is not None and max_episode_steps <= 0:
             raise ValueError('max_episode_steps must be positive')
+        self.observation_mode = observation_mode
+        self.observation_metadata = observation_metadata(observation_mode)
+        self.observation_space = observation_space(observation_mode)
         self.reward_settings = reward_settings if reward_settings is not None else RewardSettings()
         self._closed = False
         self.render_mode = render_mode
@@ -65,26 +69,6 @@ class ShooterEnv(gym.Env):
         self._ended = True
         # Discrete action space: 7 possible moves
         self.action_space = spaces.Discrete(7)
-        '''
-        + x_distance from goal (do we really need y distance?)
-        + death (I think this removes the need to keep track of health unless I want a bot that doesn't take damage)
-        + finish level
-        + time taken (if I want fast over 'perfect')
-        + num_bullets
-        + num_nades
-        '''
-        # Observation format: [exit_dx, exit_dy, start_dx, start_dy, alive, finished, front_right_tile]
-        low = np.array([-100000, -100000, -100000, -100000, 0, 0, 0, 0, 0])
-        high = np.array([100000, 100000, 100000, 100000, 1, 1, 20, 20, 1])
-        self.observation_space = spaces.Box(low, high, dtype=np.float32)
-
-        ## ORIGINAL ##
-        # Observation: [dx, dy, health, exit_dx, exit_dy, ammo, grenades]
-        '''
-        low = np.array([-10000, -1000, 0, -10000, -10000, 0, 0], dtype=np.float32)
-        high = np.array([10000, 1000, 100, 10000, 10000, 50, 20], dtype=np.float32)
-        self.observation_space = spaces.Box(low, high, dtype=np.float32)
-        '''
 
 
     def reset(self, seed=None, options=None):
@@ -217,7 +201,7 @@ class ShooterEnv(gym.Env):
             'exit_xdistance': (exit_dx),
         }
 
-        return np.array(obs, dtype=np.float32), debug_info
+        return encode_observation(self, obs), debug_info
     
 
     def _get_exit_offset(self, player):

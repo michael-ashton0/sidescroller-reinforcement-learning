@@ -1,5 +1,6 @@
 """Reproducible headless policy comparison; never trains or updates weights."""
 import argparse
+from dataclasses import replace
 from collections import Counter
 import csv
 from datetime import datetime, timezone
@@ -18,10 +19,10 @@ from sidescroller.experiments.runs import git_state, write_json
 from sidescroller.rl.model import DQN
 from sidescroller.rl.policy import load_policy, select_action
 from sidescroller.settings import TILEMAP
+from sidescroller.observations import MODES, BASELINE_NAMES, observation_metadata, observation_space
 
 ACTION_NAMES = ['left', 'right', 'jump', 'jump_left', 'jump_right', 'shoot', 'throw']
-OBSERVATION_NAMES = ['exit_dx', 'exit_dy', 'start_dx', 'start_dy', 'alive',
-                     'finished', 'front_right_water', 'front_bottom_water', 'moving']
+OBSERVATION_NAMES = BASELINE_NAMES
 
 
 def state_snapshot(env, observation):
@@ -122,6 +123,7 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path)
+    parser.add_argument('--observation', choices=MODES)
     parser.add_argument('--policy', choices=['random', 'untrained'], action='append', default=[])
     parser.add_argument('--checkpoint', type=Path, action='append', default=[])
     parser.add_argument('--episodes', type=int, help='Default 20, or number of explicit seeds')
@@ -135,6 +137,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='New output directory')
     args = parser.parse_args()
     config = load_config(args.config)
+    config = replace(config, observation=replace(config.observation,
+                     mode=args.observation or config.observation.mode))
     episodes = args.episodes if args.episodes is not None else (len(args.seeds) if args.seeds else 20)
     seeds = args.seeds if args.seeds is not None else list(range(args.seed, args.seed + episodes))
     max_steps = args.max_steps if args.max_steps is not None else config.training.max_steps
@@ -161,7 +165,8 @@ def main():
                     config=config.resolved(), seeds=seeds, max_steps=max_steps,
                     selection=args.selection, effective_epsilon=epsilon,
                     model_seed=args.model_seed, device='cpu', policies=specs,
-                    action_names=ACTION_NAMES, observation_names=OBSERVATION_NAMES,
+                    action_names=ACTION_NAMES, observation_names=observation_metadata(config.observation.mode)['feature_names'],
+                    observation=observation_metadata(config.observation.mode),
                     source_sha256={str(p.relative_to(Path(__file__).parents[1])): sha256(p)
                                    for p in sorted(Path(__file__).parents[1].rglob('*.py'))},
                     level_sha256={p.name: sha256(p) for p in
@@ -170,9 +175,10 @@ def main():
     all_episodes, summaries = [], []
     for spec in specs:
         torch.manual_seed(args.model_seed)
-        model = (load_policy(spec['path']) if spec['kind'] == 'checkpoint' else
-                 DQN(9, 7).eval() if spec['kind'] == 'untrained' else None)
-        env = ShooterEnv(max_episode_steps=max_steps, reward_settings=config.reward)
+        model = (load_policy(spec['path'], observation_mode=config.observation.mode) if spec['kind'] == 'checkpoint' else
+                 DQN(observation_space(config.observation.mode).shape[0], 7).eval() if spec['kind'] == 'untrained' else None)
+        env = ShooterEnv(max_episode_steps=max_steps, reward_settings=config.reward,
+                         observation_mode=config.observation.mode)
         stream = None
         try:
             if args.trajectories:

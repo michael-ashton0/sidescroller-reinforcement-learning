@@ -20,9 +20,21 @@ jobs:
       - run: sidescroller-train --config configs/ci.toml --episodes 2 --max-steps 100 --batch-size 16 --seed 7 --output /tmp/dqn-smoke.pt
       - run: sidescroller-evaluate --config configs/ci.toml --policy random --policy untrained --checkpoint /tmp/dqn-smoke.pt --seeds 7 8 --max-steps 100 --trajectories --output /tmp/evaluation-smoke
       - run: sidescroller-evaluate --config configs/ci.toml --checkpoint /tmp/dqn-smoke.pt --seeds 7 8 --max-steps 100 --selection epsilon-greedy --epsilon 0.1 --trajectories --output /tmp/evaluation-exploratory
+      - name: Verify observation variant interfaces
+        run: |
+          for mode in motion terrain motion_terrain; do
+            sidescroller-train --config configs/ci.toml --observation "$mode" --episodes 2 --max-steps 20 --batch-size 8 --seed 7 --checkpoint-every 1 --evaluation-every 1 --evaluation-episodes 2 --run-dir "/tmp/run-$mode"
+            sidescroller-evaluate --config configs/ci.toml --observation "$mode" --policy random --policy untrained --checkpoint "/tmp/run-$mode/checkpoints/final.pt" --seeds 7 8 --max-steps 20 --trajectories --output "/tmp/evaluation-$mode"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-smoke
           path: |
             /tmp/evaluation-smoke
             /tmp/evaluation-exploratory
+            /tmp/evaluation-motion
+            /tmp/evaluation-terrain
+            /tmp/evaluation-motion_terrain
+            /tmp/run-motion
+            /tmp/run-terrain
+            /tmp/run-motion_terrain

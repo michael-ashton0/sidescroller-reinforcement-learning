@@ -1,0 +1,10 @@
+# Initial Phase 2B study. Dry run unless --execute is explicitly supplied.
+base_config = "baseline.toml"
+modes = ["baseline", "motion", "terrain", "motion_terrain"]
+training_seeds = [0, 10000, 20000, 30000, 40000]
+episodes = 1000
+max_steps = 1000
+checkpoint_every = 100
+evaluation_every = 100
+evaluation_seed = 100000
+evaluation_episodes = 100
