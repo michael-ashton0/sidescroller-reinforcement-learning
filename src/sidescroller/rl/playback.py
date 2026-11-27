@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pygame
+from pygame._sdl2.video import Window
 import torch
 
 from sidescroller.env import ShooterEnv
@@ -14,6 +15,26 @@ from sidescroller.rl.model import DQN
 from sidescroller.rl.policy import load_policy, select_action
 from sidescroller.settings import FPS
 from sidescroller.observations import MODES, observation_space
+
+
+def show_playback_window():
+    """Raise the SDL window; command-line launches can otherwise stay behind apps."""
+    driver = pygame.display.get_driver()
+    print(f'Display driver: {driver}', flush=True)
+    if driver in ('dummy', 'offscreen'):
+        print('No visible window with this display driver. Run playback from a desktop terminal '
+              'with SDL_VIDEODRIVER unset: env -u SDL_VIDEODRIVER sidescroller-play --run RUN_DIRECTORY',
+              flush=True)
+        return
+    pygame.display.set_caption('Sidescroller policy playback')
+    window = Window.from_display_module()
+    window.show()
+    try:
+        window.focus()
+    except pygame.error as exc:
+        # Window managers may reject focus requests; continue rendering the window.
+        print(f'Could not focus playback window: {exc}', flush=True)
+    return window
 
 
 def visualize_episode(model=None, device='cpu', config=None, *, epsilon=0.0,
@@ -30,6 +51,9 @@ def visualize_episode(model=None, device='cpu', config=None, *, epsilon=0.0,
     total_reward = 0.0
     try:
         state, info = env.reset(seed=config.training.seed)
+        env.render()
+        # SDL window events can reference this wrapper; retain it through env.close().
+        playback_window = show_playback_window()
         rng = np.random.default_rng(config.training.seed)
         step = 0
         while True:
